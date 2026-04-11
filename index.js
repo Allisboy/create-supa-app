@@ -97,6 +97,15 @@ const main = async () => {
     // if (templateChoice === '2') template = 'with-auth'
     // if (templateChoice === '3') template = 'minimal'
     
+    // Choose deployment target
+    log.info('\nSelect a deployment target:')
+    console.log(`  ${colors.green}1)${colors.reset} Default (Node.js/Docker)`)
+    console.log(`  ${colors.green}2)${colors.reset} Vercel`)
+    console.log(`  ${colors.green}3)${colors.reset} Netlify`)
+    
+    const targetChoice = await question('\n👉 Choose target (1): ')
+    let target = targetChoice === '2' ? 'vercel' : (targetChoice === '3' ? 'netlify' : 'default')
+
     // Create project
     log.info(`\nCreating Supapawajs app in ${projectPath}...`)
     fs.mkdirSync(projectPath, { recursive: true })
@@ -107,6 +116,17 @@ const main = async () => {
 
     copyDir(templatePath, projectPath)
     
+    // Add deployment specific configuration files
+    if (target !== 'default') {
+        const targetPath = path.join(__dirname, 'template', target)
+        if (fs.existsSync(targetPath)) {
+            copyDir(targetPath, projectPath)
+            log.success(`Added ${target} configuration files from template`)
+        } else {
+            log.warn(`No specific template folder found for ${target}, skipping extra config.`)
+        }
+    }
+
     // Update package.json with project name
     updatePackageJson(projectPath, projectName)
     

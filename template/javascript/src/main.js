@@ -3,8 +3,8 @@ import { ExpressInit } from "supapawajs/express-init";
 import { App } from "./app.js";
 import { RegisterComponent } from "pawajs";
 import routes from '~pages'
-setServer(routes)
-addGlobalMiddleware()
+setServer({route:routes})
+//addGlobalMiddleware() // add global middlewares here, they will run before route specific middlewares and handlers. Useful for things like authentication, logging, etc.
 
 RegisterComponent(App,ExpressInit)
 export {handleServerAction,handleRoutePrefetch, generateStaticSites,handleCsrfToken}
